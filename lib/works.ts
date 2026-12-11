@@ -28,10 +28,29 @@ export type Album = {
   cover?: number
   /** render the whole album in black and white */
   mono?: boolean
+  /** "portrait": every photo is upright, hang them as cover + facing pages */
+  layout?: "mixed" | "portrait"
   photos: Photo[]
 }
 
 export const albums: Album[] = [
+  {
+    slug: "casual-with-zie",
+    title: "Casual with Zie",
+    year: 2026,
+    location: "Shibuya, Tokyo",
+    summary:
+      "A casual spring editorial with Zie for DENMAGS Vol. 07: a station bench, a clear umbrella, and the city seen from below.",
+    featured: true,
+    layout: "portrait",
+    photos: [
+      { src: "/photos/casual-with-zie/zie-01.jpg", w: 1800, h: 2400, alt: "Cover: Zie leaning on a post, headphones round her neck, looking up" },
+      { src: "/photos/casual-with-zie/zie-02.jpg", w: 1800, h: 2400, alt: "Zie sitting on orange station seats under the Shibuya sign" },
+      { src: "/photos/casual-with-zie/zie-03.jpg", w: 1800, h: 2400, alt: "Three frames of Zie with a clear umbrella in front of station signs" },
+      { src: "/photos/casual-with-zie/zie-04.jpg", w: 1800, h: 2400, alt: "Zie smiling on an orange bench on the platform" },
+      { src: "/photos/casual-with-zie/zie-05.jpg", w: 1800, h: 2400, alt: "Zie holding a drink against tall buildings, shot from below" },
+    ],
+  },
   {
     slug: "quiet-coast",
     title: "Quiet Coast",

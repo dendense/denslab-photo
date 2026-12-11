@@ -26,7 +26,29 @@ const hang = [
   "md:col-span-8 md:col-start-3",
 ]
 
-export function AlbumGallery({ title, photos, mono }: { title: string; photos: PhotoType[]; mono?: boolean }) {
+/*
+ * Portrait albums (magazine pages, 3:4 and taller) hang like an open magazine:
+ * the first page alone as the cover, then the rest in facing pairs that meet
+ * at a narrow gutter. A page never grows taller than the screen.
+ */
+function portraitHang(i: number, n: number) {
+  if (i === 0) return "md:col-span-12 md:justify-self-center"
+  const left = i % 2 === 1
+  if (left && i === n - 1) return "md:col-span-12 md:justify-self-center" // last page with no partner
+  return left ? "md:col-span-6 md:justify-self-end" : "md:col-span-6 md:justify-self-start"
+}
+
+export function AlbumGallery({
+  title,
+  photos,
+  mono,
+  layout = "mixed",
+}: {
+  title: string
+  photos: PhotoType[]
+  mono?: boolean
+  layout?: "mixed" | "portrait"
+}) {
   const [open, setOpen] = React.useState<number | null>(null)
   const n = photos.length
   const step = React.useCallback((d: number) => setOpen((i) => (i === null ? i : (i + d + n) % n)), [n])
@@ -45,9 +67,21 @@ export function AlbumGallery({ title, photos, mono }: { title: string; photos: P
 
   return (
     <>
-      <ul className="grid gap-16 sm:gap-24 md:grid-cols-12 md:gap-x-8 md:gap-y-32">
+      <ul
+        className={cn(
+          "grid gap-16 sm:gap-24 md:grid-cols-12",
+          layout === "portrait" ? "md:gap-x-3 md:gap-y-40" : "md:gap-x-8 md:gap-y-32"
+        )}
+      >
         {photos.map((photo, i) => (
-          <li key={i} className={cn(hang[i % hang.length], photo.h > photo.w && "md:col-span-4")}>
+          <li
+            key={i}
+            className={cn(
+              "w-full",
+              layout === "portrait" ? portraitHang(i, n) : [hang[i % hang.length], photo.h > photo.w && "md:col-span-4"]
+            )}
+            style={layout === "portrait" ? { maxWidth: `calc((100dvh - 9rem) * ${(photo.w / photo.h).toFixed(4)})` } : undefined}
+          >
             <figure className="flex flex-col gap-3">
               <button
                 type="button"

@@ -43,7 +43,7 @@ export default function WorksPage() {
                 href={`/works/${album.slug}/`}
                 className="group grid gap-5 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-canvas md:grid-cols-12 md:gap-8"
               >
-                <div className={cn("overflow-hidden", layout.photo)}>
+                <div className={cn("overflow-hidden", layout.photo, coverOf(album).h > coverOf(album).w && "md:col-span-4")}>
                   <Photo
                     photo={coverOf(album)}
                     mono={album.mono}

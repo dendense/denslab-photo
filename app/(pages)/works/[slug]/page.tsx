@@ -52,7 +52,7 @@ export default async function AlbumPage({ params }: PageProps<"/works/[slug]">) 
         </div>
       </header>
 
-      <AlbumGallery title={album.title} photos={album.photos} mono={album.mono} />
+      <AlbumGallery title={album.title} photos={album.photos} mono={album.mono} layout={album.layout} />
 
       <Separator className="mt-32 sm:mt-48" />
       <nav aria-label="More albums" className="grid grid-cols-2 gap-8 pt-8">

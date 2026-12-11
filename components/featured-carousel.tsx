@@ -125,7 +125,7 @@ export function FeaturedCarousel({ albums }: { albums: Album[] }) {
       <div className="grid grid-cols-1 items-end gap-6 pt-8 sm:grid-cols-[1fr_auto] sm:gap-10 sm:pt-10">
         <div key={album.slug} className="flex min-w-0 animate-caption-in flex-col gap-2">
           <p className="font-mono text-[11px] text-muted-foreground">
-            {pad(index + 1)} · {album.location} · {album.year}
+            {[pad(index + 1), album.location, album.year].filter(Boolean).join(" · ")}
           </p>
           <h2 className="truncate text-3xl font-light tracking-[-0.02em] sm:text-4xl">
             <Link href={`/works/${album.slug}/`} className="outline-none hover:underline hover:decoration-1 hover:underline-offset-8 focus-visible:ring-2 focus-visible:ring-ring">

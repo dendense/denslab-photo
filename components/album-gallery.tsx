@@ -12,6 +12,9 @@ import { type Photo as PhotoType, photoUrl } from "@/lib/works"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
+/** the quote when there is one, otherwise the plain description */
+const caption = (photo: PhotoType) => (photo.quote ? `“${photo.quote}”` : photo.alt)
+
 /*
  * Hanging plan for an album with mixed orientations. Scale is the contrast:
  * a big print that runs off one edge of the screen ("bleed"), then a small
@@ -91,42 +94,77 @@ export function AlbumGallery({
 
   const current = open === null ? null : photos[open]
 
+  // in a portrait album, landscape frames sit outside the collage as big edge-to-edge prints:
+  // the first one opens the album, any later ones close it
+  const items = photos.map((photo, i) => ({ photo, i, wide: photo.w > photo.h }))
+  const lead = items[0]?.wide ? items[0] : null
+  const upright = items.filter((x) => !x.wide)
+  const tail = items.filter((x) => x.wide && x !== lead)
+
+  const widePrint = ({ photo, i }: { photo: PhotoType; i: number }, side: "left" | "right") => (
+    <div key={i} className="grid md:grid-cols-12 md:gap-x-8">
+      <figure
+        className={cn(
+          "flex flex-col gap-3",
+          side === "left" ? "md:col-span-9 md:col-start-1" : "md:col-span-9 md:col-start-4",
+          bleedClass[side]
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => setOpen(i)}
+          aria-label={`View photograph ${i + 1} full screen`}
+          className="block cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
+        >
+          <Photo photo={photo} mono={mono} width={1800} priority={i === 0} sizes="(min-width: 768px) 80vw, 100vw" />
+        </button>
+        <figcaption className={cn("font-mono text-[11px] text-muted-foreground", side === "left" && "md:pl-[var(--gutter)]")}>
+          <span className="text-foreground">{pad(i + 1)}</span> — {caption(photo)}
+        </figcaption>
+      </figure>
+    </div>
+  )
+
   return (
     <>
       {layout === "portrait" ? (
-        <ul className="grid gap-y-16 sm:gap-y-24 md:grid-cols-12 md:gap-x-8 md:gap-y-0 md:pb-16">
-          {photos.map((photo, i) => {
-            const p = placeAt(i)
-            return (
-              <li
-                key={i}
-                className={cn("relative self-start", p.phone, "md:w-full md:justify-self-stretch", p.desk)}
-                // one row per print, so auto-placement never packs two side by side
-                style={{ gridRowStart: i + 1 }}
-              >
-                <figure>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(i)}
-                    aria-label={`View photograph ${i + 1} full screen`}
-                    className="block w-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
-                  >
-                    <Photo photo={photo} mono={mono} width={1800} priority={i === 0} sizes="(min-width: 768px) 42vw, 100vw" />
-                  </button>
-                  <figcaption
-                    className={cn(
-                      "pt-3 font-mono text-[11px] text-muted-foreground",
-                      "md:absolute md:top-0 md:pt-0 md:[writing-mode:vertical-rl]",
-                      p.caption === "right" ? "md:left-full md:ml-4" : "md:right-full md:mr-4 md:rotate-180"
-                    )}
-                  >
-                    <span className="text-foreground">{pad(i + 1)}</span> — {photo.alt}
-                  </figcaption>
-                </figure>
-              </li>
-            )
-          })}
-        </ul>
+        <div className="flex flex-col gap-16 sm:gap-24 md:gap-40">
+          {lead && widePrint(lead, "left")}
+          <ul className="grid gap-y-16 sm:gap-y-24 md:grid-cols-12 md:gap-x-8 md:gap-y-0 md:pb-16">
+            {upright.map(({ photo, i }, k) => {
+              const p = placeAt(k)
+              return (
+                <li
+                  key={i}
+                  className={cn("relative self-start", p.phone, "md:w-full md:justify-self-stretch", p.desk)}
+                  // one row per print, so auto-placement never packs two side by side
+                  style={{ gridRowStart: k + 1 }}
+                >
+                  <figure>
+                    <button
+                      type="button"
+                      onClick={() => setOpen(i)}
+                      aria-label={`View photograph ${i + 1} full screen`}
+                      className="block w-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-canvas"
+                    >
+                      <Photo photo={photo} mono={mono} width={1800} priority={i === 0} sizes="(min-width: 768px) 42vw, 100vw" />
+                    </button>
+                    <figcaption
+                      className={cn(
+                        "pt-3 font-mono text-[11px] text-muted-foreground",
+                        "md:absolute md:top-0 md:pt-0 md:[writing-mode:vertical-rl]",
+                        p.caption === "right" ? "md:left-full md:ml-4" : "md:right-full md:mr-4 md:rotate-180"
+                      )}
+                    >
+                      <span className="text-foreground">{pad(i + 1)}</span> — {caption(photo)}
+                    </figcaption>
+                  </figure>
+                </li>
+              )
+            })}
+          </ul>
+          {tail.map((x) => widePrint(x, "right"))}
+        </div>
       ) : (
         <ul className="grid gap-16 sm:gap-24 md:grid-cols-12 md:gap-x-8 md:gap-y-32">
           {photos.map((photo, i) => {
@@ -147,7 +185,7 @@ export function AlbumGallery({
                   <figcaption
                     className={cn("font-mono text-[11px] text-muted-foreground", h.bleed === "left" && "md:pl-[var(--gutter)]")}
                   >
-                    {pad(i + 1)} — {photo.alt}
+                    {pad(i + 1)} — {caption(photo)}
                   </figcaption>
                 </figure>
               </li>
@@ -189,7 +227,7 @@ export function AlbumGallery({
           </div>
 
           <div className="flex items-center justify-between pt-4">
-            <DialogDescription className="font-mono text-[11px]">{current?.alt}</DialogDescription>
+            <DialogDescription className="font-mono text-[11px]">{current && caption(current)}</DialogDescription>
             <div className="flex gap-1">
               <Button variant="ghost" size="icon" onClick={() => step(-1)} aria-label="Previous photograph">
                 <ArrowLeftIcon />

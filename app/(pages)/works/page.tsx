@@ -64,7 +64,7 @@ export default function WorksPage() {
                     {album.title}
                   </h2>
                   <span className="text-sm text-muted-foreground">
-                    {album.location} · {album.photos.length} photographs
+                    {[album.location, `${album.photos.length} photographs`].filter(Boolean).join(" · ")}
                   </span>
                 </div>
               </Link>

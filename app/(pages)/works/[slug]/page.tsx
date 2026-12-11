@@ -43,8 +43,12 @@ export default async function AlbumPage({ params }: PageProps<"/works/[slug]">) 
         <div className="flex max-w-sm flex-col gap-4 self-end md:col-span-4 md:col-start-9">
           <p className="leading-relaxed">{album.summary}</p>
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 font-mono text-[11px] text-muted-foreground">
-            <dt>Place</dt>
-            <dd className="text-foreground">{album.location}</dd>
+            {album.location && (
+              <>
+                <dt>Place</dt>
+                <dd className="text-foreground">{album.location}</dd>
+              </>
+            )}
             <dt>Year</dt>
             <dd className="text-foreground">{album.year}</dd>
             <dt>Frames</dt>

@@ -34,7 +34,8 @@ export type Album = {
   /** "portrait": every photo is upright, hang them as a zig-zag collage */
   layout?: "mixed" | "portrait"
   /** who made the photographs, when it is not the site owner */
-  credit?: { label: string; href?: string }
+  /** people behind the shoot, by role; Instagram handles ("@name") become links */
+  credits?: { role: string; names: string[] }[]
   /** camera and lenses, one line each */
   gear?: string[]
   photos: Photo[]
@@ -45,11 +46,18 @@ export const albums: Album[] = [
     slug: "casual-with-zie",
     title: "Casual with Zie",
     year: 2026,
-    location: "Shibuya, Tokyo",
+    location: "Studio",
     summary:
       "A casual spring editorial with Zie for DENMAGS Vol. 07: a station bench, a clear umbrella, and the city seen from below.",
     featured: true,
     layout: "portrait",
+    credits: [
+      { role: "Muse", names: ["@zzieie"] },
+      { role: "Studio", names: ["@studiodelapan9"] },
+      { role: "Project", names: ["@daudputra.t"] },
+      { role: "Partner", names: ["@auschene", "@auz_memoire", "@richie_dump_file"] },
+    ],
+    gear: ["Sony A6700", "Sony Zeiss 24mm F1.8"],
     photos: [
       { src: "/photos/casual-with-zie/zie-06.jpg", w: 2400, h: 1600, alt: "Zie on the orange station seats under the Shibuya sign, chin in hand",
         quote: "The train is late. I'm not in any hurry either." },
@@ -76,7 +84,7 @@ export const albums: Album[] = [
       "Winter light across Japan: side streets, a crowded shopping lane, crossings seen from above, and Mount Fuji through a bus window on the way to Enoshima.",
     featured: true,
     cover: 7,
-    credit: { label: "@auschene", href: "https://instagram.com/auschene" },
+    credits: [{ role: "Photo", names: ["@auschene"] }],
     gear: ["Sony A7M5", "Sony GM 35mm F1.4", "Sony GM 70-200mm F2.8"],
     photos: [
       { src: "/photos/winter-breeze/winter-01.jpg", w: 2400, h: 1600, alt: "A street crossing seen from above, long shadows across the stripes",
@@ -101,6 +109,7 @@ export const albums: Album[] = [
     slug: "crimson-butterfly",
     title: "Crimson Butterfly",
     year: 2024,
+    location: "Jakarta",
     summary:
       "A horror-tinged night walk: two sailor uniforms, an old camera and a hand torch, lit by streetlamps and whatever the torch could find.",
     featured: true,
@@ -175,6 +184,7 @@ export const albums: Album[] = [
     slug: "morning-crawl",
     title: "Morning Crawl",
     year: 2024,
+    location: "Jakarta",
     summary:
       "A slow morning walk in a floral dress: along the river under apartment towers, then into a narrow lane full of potted plants.",
     featured: true,
@@ -199,6 +209,7 @@ export const albums: Album[] = [
     slug: "wood-dragon",
     title: "Year of the Wood Dragon",
     year: 2024,
+    location: "Jakarta",
     summary:
       "Lunar New Year in red and black qipao: a painted fan, pine trees, temple pillars and pink blossoms under a pagoda.",
     featured: true,

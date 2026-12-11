@@ -53,20 +53,28 @@ export default async function AlbumPage({ params }: PageProps<"/works/[slug]">) 
             <dd className="text-foreground">{album.year}</dd>
             <dt>Frames</dt>
             <dd className="text-foreground">{album.photos.length}</dd>
-            {album.credit && (
-              <>
-                <dt>Photo</dt>
-                <dd className="text-foreground">
-                  {album.credit.href ? (
-                    <a href={album.credit.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                      {album.credit.label}
-                    </a>
-                  ) : (
-                    album.credit.label
+            {album.credits?.map(({ role, names }) => (
+              <React.Fragment key={role}>
+                <dt>{role}</dt>
+                <dd className="flex flex-wrap gap-x-2 text-foreground">
+                  {names.map((name) =>
+                    name.startsWith("@") ? (
+                      <a
+                        key={name}
+                        href={`https://instagram.com/${name.slice(1)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {name}
+                      </a>
+                    ) : (
+                      <span key={name}>{name}</span>
+                    )
                   )}
                 </dd>
-              </>
-            )}
+              </React.Fragment>
+            ))}
             {album.gear?.map((g, i) => (
               <React.Fragment key={g}>
                 <dt>{i === 0 ? "Camera" : i === 1 ? "Lens" : ""}</dt>

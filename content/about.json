@@ -1,0 +1,52 @@
+{
+  "portrait": {
+    "src": "/photos/about/portrait.jpg",
+    "w": 1776,
+    "h": 1737,
+    "alt": "Pixel-art portrait of the photographer in a green jacket, holding a camera",
+    "caption": "Portrait, Bandung"
+  },
+  "bio": [
+    "Hello, I'm Deny Farras Febriyanto: IT engineer by day, photographer by compulsion, based in Bandung, Indonesia.",
+    "I build the tool, then I point it at something worth looking at. Half the work is the code. The other half is knowing where to stand. I'd rather show one honest frame than a hundred polished ones.",
+    "I have been photographing since 2022: portraits and cosplay, in the studio and out on the street, and whatever a trip leaves on the card. Since 2024 I run Cinemichi Production, the photography and videography side of Denslab."
+  ],
+  "experience": [
+    {
+      "period": "2024 — now",
+      "title": "Photographer, videographer & content creator",
+      "place": "Denslab / Cinemichi Production"
+    },
+    {
+      "period": "2020 — 2023",
+      "title": "IT support & mentorship",
+      "place": "SKADIK 501 WINGDIK 500/UM"
+    },
+    {
+      "period": "2018 — 2019",
+      "title": "Staff IT EDP",
+      "place": "PT. Sinar Continental"
+    }
+  ],
+  "lists": [
+    {
+      "label": "Kit",
+      "items": [
+        "Sony A6700",
+        "Pentax Spotmatic SP II",
+        "Zeiss 24mm F1.8",
+        "SMC Takumar 50mm F1.8",
+        "Sigma 16mm and 30mm F1.4",
+        "Sigma 18-50mm F2.8"
+      ]
+    },
+    {
+      "label": "Edit",
+      "items": [
+        "Lightroom",
+        "Photoshop",
+        "DaVinci Resolve"
+      ]
+    }
+  ]
+}

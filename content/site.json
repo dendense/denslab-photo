@@ -1,0 +1,23 @@
+{
+  "name": "Deny Farras Febriyanto",
+  "role": "Photographer",
+  "city": "Bandung",
+  "country": "Indonesia",
+  "since": 2022,
+  "tagline": "IT engineer by day, photographer by compulsion. Portraits, cosplay and the street, from Bandung.",
+  "email": "denyfarras@gmail.com",
+  "social": [
+    {
+      "label": "Instagram",
+      "handle": "@deny_desu",
+      "href": "https://instagram.com/deny_desu",
+      "contact": true
+    },
+    {
+      "label": "GitHub",
+      "handle": "dendense",
+      "href": "https://github.com/dendense",
+      "contact": false
+    }
+  ]
+}

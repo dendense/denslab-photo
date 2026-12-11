@@ -1,0 +1,40 @@
+{
+  "status": "Booking from January 2027",
+  "reach": "Available for commissions across Indonesia and, with enough notice, anywhere else.",
+  "services": [
+    {
+      "title": "Portrait",
+      "body": "Personal and professional portraits, on location or in natural-light studio. Half-day or full-day sessions."
+    },
+    {
+      "title": "Editorial & brand",
+      "body": "Stories for magazines, product and lookbook work for small brands who want photographs, not content."
+    },
+    {
+      "title": "Weddings & events",
+      "body": "Intimate ceremonies and gatherings, documented quietly. Up to 80 guests, so I can see everyone."
+    },
+    {
+      "title": "Architecture & interiors",
+      "body": "Houses, cafés, hotels and studios, photographed when the light suits the building, not the schedule."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Write to me",
+      "body": "Tell me what you need, where and when. A few reference images help."
+    },
+    {
+      "title": "A short call",
+      "body": "We agree on the brief, the shot list and a fixed quote. No surprises later."
+    },
+    {
+      "title": "The shoot",
+      "body": "Small crew, unhurried pace. Usually one day or less."
+    },
+    {
+      "title": "Delivery",
+      "body": "A hand-graded selection in a private gallery within 10 working days."
+    }
+  ]
+}

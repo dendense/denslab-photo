@@ -4,38 +4,12 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { CopyEmail } from "@/components/copy-email"
 import { Badge, StatusDot } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
-import { site } from "@/lib/site"
+import { hire, site } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Hire",
-  description: `Commission ${site.name} for portrait, editorial, event or architecture photography.`,
+  description: `Commission ${site.name}: ${hire.services.map((s) => s.title.toLowerCase()).join(", ")}.`,
 }
-
-const services = [
-  {
-    title: "Portrait",
-    body: "Personal and professional portraits, on location or in natural-light studio. Half-day or full-day sessions.",
-  },
-  {
-    title: "Editorial & brand",
-    body: "Stories for magazines, product and lookbook work for small brands who want photographs, not content.",
-  },
-  {
-    title: "Weddings & events",
-    body: "Intimate ceremonies and gatherings, documented quietly. Up to 80 guests, so I can see everyone.",
-  },
-  {
-    title: "Architecture & interiors",
-    body: "Houses, cafés, hotels and studios, photographed when the light suits the building, not the schedule.",
-  },
-]
-
-const steps = [
-  { title: "Write to me", body: "Tell me what you need, where and when. A few reference images help." },
-  { title: "A short call", body: "We agree on the brief, the shot list and a fixed quote. No surprises later." },
-  { title: "The shoot", body: "Small crew, unhurried pace. Usually one day or less." },
-  { title: "Delivery", body: "A hand-graded selection in a private gallery within 10 working days." },
-]
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
@@ -44,9 +18,11 @@ export default function HirePage() {
     <>
       <header className="grid gap-10 pt-20 pb-28 sm:pt-32 sm:pb-40 md:grid-cols-12 md:gap-8">
         <div className="flex flex-col gap-6 md:col-span-8">
-          <Badge variant="outline" className="gap-2 font-mono text-[11px] font-normal">
-            <StatusDot /> Booking from January 2027
-          </Badge>
+          {hire.status && (
+            <Badge variant="outline" className="gap-2 font-mono text-[11px] font-normal">
+              <StatusDot /> {hire.status}
+            </Badge>
+          )}
           <h1 className="text-5xl font-extralight tracking-[-0.04em] sm:text-7xl">
             Hire me for
             <br />
@@ -54,7 +30,7 @@ export default function HirePage() {
           </h1>
         </div>
         <p className="max-w-xs self-end leading-relaxed text-muted-foreground md:col-span-3 md:col-start-10">
-          Based in {site.city}. Available for commissions across Indonesia and, with enough notice, anywhere else.
+          Based in {site.city}. {hire.reach}
         </p>
       </header>
 
@@ -104,7 +80,7 @@ export default function HirePage() {
         </h2>
         <Separator className="mt-4" />
         <ol>
-          {services.map((s, i) => (
+          {hire.services.map((s, i) => (
             <li key={s.title} className="grid gap-3 border-b border-border py-8 md:grid-cols-12 md:gap-8">
               <span className="font-mono text-[11px] text-muted-foreground md:col-span-1">{pad(i + 1)}</span>
               <h3 className="text-2xl font-light tracking-[-0.02em] md:col-span-5">{s.title}</h3>
@@ -119,7 +95,7 @@ export default function HirePage() {
           How it works
         </h2>
         <ol className="grid gap-10 pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {steps.map((s, i) => (
+          {hire.steps.map((s, i) => (
             <li key={s.title} className="flex flex-col gap-3 border-t border-foreground pt-5">
               <span className="font-mono text-[11px] text-muted-foreground">{pad(i + 1)}</span>
               <h3 className="text-lg font-normal">{s.title}</h3>

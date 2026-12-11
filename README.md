@@ -25,10 +25,12 @@ npm run build      # hasil statis di ./out
 ## Mengganti konten
 
 - **Nama, email, sosial media:** `lib/site.ts`
-- **Album dan foto:** `lib/works.ts`. Foto contoh memakai Lorem Picsum (foto Unsplash gratis).
-  Untuk karya sendiri, taruh file di `public/photos/` lalu isi `src: "/photos/nama.jpg"` beserta
-  `w` dan `h` (ukuran piksel asli). Album dengan `featured: true` masuk carousel beranda,
+- **Album dan foto:** `lib/works.ts`. Taruh versi web foto di `public/photos/<album>/`, lalu isi
+  `src: "/photos/<album>/nama.jpg"` beserta `w` dan `h` (ukuran piksel file). File asli boleh
+  disimpan di `works/` (tidak ikut di-commit). Album dengan `featured: true` masuk carousel beranda,
   `mono: true` menampilkan album hitam-putih, `cover` memilih foto sampul.
+  Album yang semua fotonya portrait bisa diberi `layout: "portrait"` untuk susunan kolase
+  (ukuran bertingkat zig-zag, keterangan vertikal, tanpa foto yang saling menumpuk).
 - **Teks About dan Hire:** `app/(pages)/about/page.tsx`, `app/(pages)/hire/page.tsx`
 
 ## Dens-UI

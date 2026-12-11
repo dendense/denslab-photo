@@ -1,3 +1,4 @@
+import * as React from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -48,6 +49,26 @@ export default async function AlbumPage({ params }: PageProps<"/works/[slug]">) 
             <dd className="text-foreground">{album.year}</dd>
             <dt>Frames</dt>
             <dd className="text-foreground">{album.photos.length}</dd>
+            {album.credit && (
+              <>
+                <dt>Photo</dt>
+                <dd className="text-foreground">
+                  {album.credit.href ? (
+                    <a href={album.credit.href} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                      {album.credit.label}
+                    </a>
+                  ) : (
+                    album.credit.label
+                  )}
+                </dd>
+              </>
+            )}
+            {album.gear?.map((g, i) => (
+              <React.Fragment key={g}>
+                <dt>{i === 0 ? "Camera" : i === 1 ? "Lens" : ""}</dt>
+                <dd className="text-foreground">{g}</dd>
+              </React.Fragment>
+            ))}
           </dl>
         </div>
       </header>

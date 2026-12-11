@@ -1,10 +1,10 @@
 /**
  * Albums and photographs.
  *
- * The sample photos come from Lorem Picsum (free Unsplash photos, served by
- * id). To use your own work, put files in /public/photos and give a photo a
- * `src` like "/photos/coast-01.jpg" instead of an `id`; keep `w` and `h` as the
- * file's pixel size so the layout reserves the right space.
+ * Put web-sized files in /public/photos/<album>/ and give each photo a `src`
+ * like "/photos/winter-breeze/winter-01.jpg", with `w` and `h` set to the
+ * file's pixel size so the layout reserves the right space. (`id` loads a
+ * Lorem Picsum placeholder instead; only the About portrait still uses one.)
  */
 export type Photo = {
   /** Lorem Picsum id (sample photos) */
@@ -28,8 +28,12 @@ export type Album = {
   cover?: number
   /** render the whole album in black and white */
   mono?: boolean
-  /** "portrait": every photo is upright, hang them as cover + facing pages */
+  /** "portrait": every photo is upright, hang them as a zig-zag collage */
   layout?: "mixed" | "portrait"
+  /** who made the photographs, when it is not the site owner */
+  credit?: { label: string; href?: string }
+  /** camera and lenses, one line each */
+  gear?: string[]
   photos: Photo[]
 }
 
@@ -52,124 +56,25 @@ export const albums: Album[] = [
     ],
   },
   {
-    slug: "quiet-coast",
-    title: "Quiet Coast",
+    slug: "winter-breeze",
+    title: "Winter Breeze",
     year: 2026,
-    location: "Gunungkidul, Yogyakarta",
+    location: "Kamakura · Asakusa · Enoshima · Osaka",
     summary:
-      "Six mornings on the southern coast, before the fishermen and after the tide. A study of how little a horizon needs.",
+      "Winter light across Japan: side streets, a crowded shopping lane, crossings seen from above, and Mount Fuji through a bus window on the way to Enoshima.",
     featured: true,
+    cover: 7,
+    credit: { label: "@auschene", href: "https://instagram.com/auschene" },
+    gear: ["Sony A7M5", "Sony GM 35mm F1.4", "Sony GM 70-200mm F2.8"],
     photos: [
-      { id: 16, w: 2500, h: 1667, alt: "Rocks on a shoreline under a pale sky" },
-      { id: 338, w: 2000, h: 1333, alt: "A figure in a hood looking out to sea" },
-      { id: 1019, w: 5000, h: 3333, alt: "Storm clouds over a dark sea" },
-      { id: 473, w: 5000, h: 3333, alt: "A man standing at the water's edge in fog" },
-      { id: 914, w: 5000, h: 3338, alt: "Low sun on rippled water" },
-      { id: 1044, w: 4032, h: 2268, alt: "Waves breaking against a rocky coast" },
-    ],
-  },
-  {
-    slug: "highland-notes",
-    title: "Highland Notes",
-    year: 2025,
-    location: "Dieng Plateau, Central Java",
-    summary:
-      "Field notes from altitude: cold air, long shadows and the patience of mountains that do not care if you are watching.",
-    featured: true,
-    cover: 1,
-    photos: [
-      { id: 29, w: 4000, h: 2670, alt: "Snow-covered mountain ridges" },
-      { id: 1015, w: 5000, h: 3333, alt: "A river winding through a deep valley" },
-      { id: 1018, w: 3914, h: 2935, alt: "Green cliffs dropping into mist" },
-      { id: 902, w: 3300, h: 2200, alt: "Sunrise over a sea of clouds" },
-      { id: 450, w: 4288, h: 2848, alt: "A still mountain lake" },
-      { id: 984, w: 4000, h: 2248, alt: "Rolling green hills under heavy cloud" },
-      { id: 866, w: 4704, h: 3136, alt: "A lone peak at dusk" },
-    ],
-  },
-  {
-    slug: "faces-in-passing",
-    title: "Faces in Passing",
-    year: 2025,
-    location: "Jakarta · Bandung · Yogyakarta",
-    summary:
-      "Portraits made in a minute or less, with strangers who said yes. Natural light only, no retouching beyond the grade.",
-    featured: true,
-    cover: 1,
-    photos: [
-      { id: 64, w: 4326, h: 2884, alt: "A woman in sunglasses, backlit" },
-      { id: 65, w: 4912, h: 3264, alt: "A woman with long hair in golden light" },
-      { id: 91, w: 3504, h: 2336, alt: "A person holding a camera to their chest" },
-      { id: 660, w: 2508, h: 1672, alt: "A woman holding a sparkler" },
-      { id: 996, w: 4272, h: 2848, alt: "A hooded figure against a bright sky" },
-      { id: 838, w: 5000, h: 3333, alt: "A mother holding her child on a street" },
-    ],
-  },
-  {
-    slug: "concrete-light",
-    title: "Concrete Light",
-    year: 2024,
-    location: "Various cities",
-    summary:
-      "Architecture in black and white. Facades, alleys and stairwells reduced to the shapes light makes on them.",
-    featured: true,
-    mono: true,
-    cover: 1,
-    photos: [
-      { id: 49, w: 1280, h: 792, alt: "White houses stacked on a hillside" },
-      { id: 1047, w: 3264, h: 2448, alt: "A narrow alley between brick buildings" },
-      { id: 57, w: 2448, h: 3264, alt: "A city street seen from the middle of the road" },
-      { id: 299, w: 5000, h: 3288, alt: "Tall buildings framing a street" },
-      { id: 238, w: 2560, h: 1440, alt: "A city skyline" },
-      { id: 946, w: 5000, h: 3572, alt: "An old facade with a green door" },
-      { id: 84, w: 1280, h: 848, alt: "A suspension bridge at night" },
-    ],
-  },
-  {
-    slug: "forest-hours",
-    title: "Forest Hours",
-    year: 2024,
-    location: "Kaliurang, Merapi slopes",
-    summary: "Walking the same trail at different hours, until the trees started to look back.",
-    featured: true,
-    cover: 2,
-    photos: [
-      { id: 10, w: 2500, h: 1667, alt: "A forest above a valley" },
-      { id: 11, w: 2500, h: 1667, alt: "Trees reflected in still water" },
-      { id: 17, w: 2500, h: 1667, alt: "A path running through tall grass into the woods" },
-      { id: 28, w: 4928, h: 3264, alt: "Dense green forest" },
-      { id: 568, w: 2509, h: 1673, alt: "Rows of thin tree trunks" },
-      { id: 1039, w: 5000, h: 3337, alt: "A waterfall in a green gorge" },
-    ],
-  },
-  {
-    slug: "small-things",
-    title: "Small Things",
-    year: 2023,
-    location: "Studio, Bandung",
-    summary: "A still life series on a single table by one window. Fruit, flowers, cups, and an old camera.",
-    cover: 1,
-    photos: [
-      { id: 431, w: 5000, h: 3334, alt: "A cup of coffee on a table" },
-      { id: 429, w: 4128, h: 2322, alt: "Raspberries in a white cup" },
-      { id: 674, w: 3888, h: 2592, alt: "Hands holding dark grapes" },
-      { id: 1080, w: 5000, h: 3335, alt: "Strawberries" },
-      { id: 152, w: 3888, h: 2592, alt: "Purple flowers" },
-      { id: 250, w: 4928, h: 3264, alt: "An old camera" },
-    ],
-  },
-  {
-    slug: "after-dark",
-    title: "After Dark",
-    year: 2023,
-    location: "Bromo · Karimunjawa",
-    summary: "Long exposures and late walks: the hours when the camera sees more than the eye.",
-    photos: [
-      { id: 974, w: 5000, h: 2589, alt: "The Milky Way over a dark horizon" },
-      { id: 943, w: 3000, h: 2002, alt: "Deer in a golden haze" },
-      { id: 883, w: 3000, h: 2000, alt: "A man standing by a lake at dusk" },
-      { id: 416, w: 1280, h: 853, alt: "Fog filling a valley at sunrise" },
-      { id: 1069, w: 3500, h: 2333, alt: "A jellyfish glowing in dark water" },
+      { src: "/photos/winter-breeze/winter-01.jpg", w: 2400, h: 1600, alt: "A street crossing seen from above, long shadows across the stripes" },
+      { src: "/photos/winter-breeze/winter-02.jpg", w: 1600, h: 2400, alt: "A narrow back street under a web of power lines" },
+      { src: "/photos/winter-breeze/winter-03.jpg", w: 1600, h: 2400, alt: "A delivery scooter waiting at a light in low sun" },
+      { src: "/photos/winter-breeze/winter-04.jpg", w: 2400, h: 1600, alt: "A corner restaurant framed by an overpass" },
+      { src: "/photos/winter-breeze/winter-05.jpg", w: 2400, h: 1600, alt: "The crowded Nakamise shopping lane in Asakusa" },
+      { src: "/photos/winter-breeze/winter-06.jpg", w: 2400, h: 1600, alt: "A sunny shopping street seen from a footbridge" },
+      { src: "/photos/winter-breeze/winter-07.jpg", w: 2400, h: 1600, alt: "Morning sun falling across station stairs" },
+      { src: "/photos/winter-breeze/winter-08.jpg", w: 2400, h: 1600, alt: "Mount Fuji across the sea, seen through a bus window" },
     ],
   },
 ]

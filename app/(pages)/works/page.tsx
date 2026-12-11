@@ -22,6 +22,8 @@ const hang = [
 
 export default function WorksPage() {
   const years = albums.map((a) => a.year)
+  const from = Math.min(...years)
+  const to = Math.max(...years)
   const photos = albums.reduce((sum, a) => sum + a.photos.length, 0)
 
   return (
@@ -29,7 +31,8 @@ export default function WorksPage() {
       <header className="grid gap-6 pt-20 pb-28 sm:pt-32 sm:pb-40 md:grid-cols-12">
         <h1 className="text-6xl font-extralight tracking-[-0.04em] sm:text-8xl md:col-span-7">Works</h1>
         <p className="max-w-xs self-end text-sm leading-relaxed text-muted-foreground md:col-span-4 md:col-start-9">
-          {albums.length} albums and {photos} photographs, {Math.min(...years)}–{Math.max(...years)}. Select an album
+          {albums.length} {albums.length === 1 ? "album" : "albums"} and {photos} photographs,{" "}
+          {from === to ? from : `${from}–${to}`}. Select an album
           to see the full series.
         </p>
       </header>

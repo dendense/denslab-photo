@@ -127,7 +127,7 @@ export const albums: Album[] = [
     slug: "small-things",
     title: "Small Things",
     year: 2023,
-    location: "Studio, Yogyakarta",
+    location: "Studio, Bandung",
     summary: "A still life series on a single table by one window. Fruit, flowers, cups, and an old camera.",
     cover: 1,
     photos: [

@@ -22,7 +22,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         <NavbarBrand asChild>
           <Link href="/" className="flex-col items-start gap-0 leading-tight">
             <span className="text-[15px] font-semibold tracking-[-0.01em]">{site.name}</span>
-            <span className="font-mono text-[11px] font-normal text-muted-foreground">{site.role}</span>
+            <span className="font-mono text-[11px] font-normal text-muted-foreground">{site.role} · {site.city}</span>
           </Link>
         </NavbarBrand>
 

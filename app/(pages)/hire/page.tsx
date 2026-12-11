@@ -54,7 +54,7 @@ export default function HirePage() {
           </h1>
         </div>
         <p className="max-w-xs self-end leading-relaxed text-muted-foreground md:col-span-3 md:col-start-10">
-          Available for commissions across Indonesia and, with enough notice, anywhere else.
+          Based in {site.city}. Available for commissions across Indonesia and, with enough notice, anywhere else.
         </p>
       </header>
 

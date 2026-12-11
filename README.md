@@ -12,7 +12,7 @@ di-deploy ke GitHub Pages.
 | `/works/` | Indeks semua album, digantung asimetris di grid 12 kolom |
 | `/works/<album>/` | Satu album lengkap, klik foto untuk lightbox layar penuh |
 | `/about/` | Potret, bio, klien, pameran, kit |
-| `/hire/` | Email (dengan tombol salin), Instagram, X, Facebook, layanan, alur kerja |
+| `/hire/` | Email (dengan tombol salin), Instagram, layanan, alur kerja |
 
 ## Menjalankan
 

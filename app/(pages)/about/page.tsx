@@ -42,7 +42,7 @@ export default function AboutPage() {
               finally does something interesting to them.
             </p>
             <p className="text-muted-foreground">
-              I started with my father&apos;s film camera in 2014 and still shoot a roll a week. Most of my commissioned
+              I have been photographing since {site.since} and still shoot at least a roll a week. Most of my commissioned
               work today is portrait, editorial and architecture for magazines, studios and small brands who would
               rather show less, and show it well.
             </p>

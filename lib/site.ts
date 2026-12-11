@@ -3,16 +3,14 @@
  * with the real ones before publishing.
  */
 export const site = {
-  name: "Nara Ardhana",
+  name: "Deny Farras Febriyanto",
   role: "Photographer",
-  based: "Yogyakarta, Indonesia",
+  based: "Bandung, Indonesia",
+  city: "Bandung",
+  since: 2022,
   tagline: "Quiet photographs of light, people and the places between.",
-  email: "hello@naraardhana.com",
-  social: [
-    { label: "Instagram", handle: "@naraardhana", href: "https://instagram.com/naraardhana" },
-    { label: "X", handle: "@naraardhana", href: "https://x.com/naraardhana" },
-    { label: "Facebook", handle: "Nara Ardhana", href: "https://facebook.com/naraardhana" },
-  ],
+  email: "denyfarras@gmail.com",
+  social: [{ label: "Instagram", handle: "@deny_desu", href: "https://instagram.com/deny_desu" }],
 } as const
 
 export const nav = [

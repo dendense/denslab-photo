@@ -78,7 +78,7 @@ export default function HirePage() {
         <div className="flex flex-col gap-5 md:col-span-4 md:col-start-9">
           <h2 className="font-mono text-[11px] text-muted-foreground">Or send a message</h2>
           <ul>
-            {site.social.map((s) => (
+            {site.social.filter((s) => s.contact).map((s) => (
               <li key={s.label}>
                 <a
                   href={s.href}

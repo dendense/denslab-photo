@@ -4,7 +4,7 @@
  * Put web-sized files in /public/photos/<album>/ and give each photo a `src`
  * like "/photos/winter-breeze/winter-01.jpg", with `w` and `h` set to the
  * file's pixel size so the layout reserves the right space. (`id` loads a
- * Lorem Picsum placeholder instead; only the About portrait still uses one.)
+ * Lorem Picsum placeholder instead; no photo uses one now.)
  */
 export type Photo = {
   /** Lorem Picsum id (sample photos) */
@@ -246,4 +246,9 @@ export function photoUrl(photo: Photo, width: number, mono = false) {
 }
 
 /** The portrait used on the About page. */
-export const portrait: Photo = { id: 823, w: 5000, h: 3333, alt: "The photographer holding a camera, wearing a red beanie" }
+export const portrait: Photo = {
+  src: "/photos/about/portrait.jpg",
+  w: 1776,
+  h: 1737,
+  alt: "Pixel-art portrait of the photographer in a green jacket, holding a camera",
+}

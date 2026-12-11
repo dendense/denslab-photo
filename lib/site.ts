@@ -8,9 +8,13 @@ export const site = {
   based: "Bandung, Indonesia",
   city: "Bandung",
   since: 2022,
-  tagline: "Quiet photographs of light, people and the places between.",
+  tagline: "IT engineer by day, photographer by compulsion. Portraits, cosplay and the street, from Bandung.",
   email: "denyfarras@gmail.com",
-  social: [{ label: "Instagram", handle: "@deny_desu", href: "https://instagram.com/deny_desu" }],
+  social: [
+    // `contact`: also listed on the Hire page as a way to send a message
+    { label: "Instagram", handle: "@deny_desu", href: "https://instagram.com/deny_desu", contact: true },
+    { label: "GitHub", handle: "dendense", href: "https://github.com/dendense", contact: false },
+  ],
 } as const
 
 export const nav = [

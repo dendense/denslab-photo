@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# denslab-photo
 
-## Getting Started
+Portofolio fotografer bergaya kanvas: putih, banyak ruang kosong, tanpa sudut membulat.
+Dibangun dengan Next.js 16 (static export) dan komponen **Dens-UI** v0.2.0, lalu
+di-deploy ke GitHub Pages.
 
-First, run the development server:
+## Halaman
+
+| Route | Isi |
+|---|---|
+| `/` | Slide carousel album unggulan (wipe transition, autoplay + garis progres, panah, keyboard, swipe) |
+| `/works/` | Indeks semua album, digantung asimetris di grid 12 kolom |
+| `/works/<album>/` | Satu album lengkap, klik foto untuk lightbox layar penuh |
+| `/about/` | Potret, bio, klien, pameran, kit |
+| `/hire/` | Email (dengan tombol salin), Instagram, X, Facebook, layanan, alur kerja |
+
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3003
+npm run build      # hasil statis di ./out
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mengganti konten
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Nama, email, sosial media:** `lib/site.ts`
+- **Album dan foto:** `lib/works.ts`. Foto contoh memakai Lorem Picsum (foto Unsplash gratis).
+  Untuk karya sendiri, taruh file di `public/photos/` lalu isi `src: "/photos/nama.jpg"` beserta
+  `w` dan `h` (ukuran piksel asli). Album dengan `featured: true` masuk carousel beranda,
+  `mono: true` menampilkan album hitam-putih, `cover` memilih foto sampul.
+- **Teks About dan Hire:** `app/(pages)/about/page.tsx`, `app/(pages)/hire/page.tsx`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Dens-UI
 
-## Learn More
+Komponen disalin dari Dens-UI (cara shadcn/ui) ke `components/ui/`: Button, Badge, Navbar,
+Dropdown Menu, Footer, Dialog, Separator, Kbd. Tema ada di `styles/dens-ui.css`.
 
-To learn more about Next.js, take a look at the following resources:
+Penyesuaian untuk portofolio ini:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `--radius: 0` dan semua kelas `rounded-*` diganti `rounded-none`; `app/globals.css` juga
+  memaksa `border-radius: 0` di semua elemen.
+- Navbar mendapat varian baru `plain` (tanpa panel, ring, atau bayangan).
+- Latar halaman memakai `--card` (putih) sebagai kanvas.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy ke GitHub Pages
 
-## Deploy on Vercel
+1. Push repo ini ke GitHub (branch `main`).
+2. Di GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Workflow `.github/workflows/deploy.yml` akan build dan deploy otomatis setiap push ke `main`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Base path diatur otomatis: `/<nama-repo>` untuk project site, kosong untuk repo
+`<user>.github.io` atau custom domain (lewat `PAGES_BASE_PATH` di `next.config.ts`).

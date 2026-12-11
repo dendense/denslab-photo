@@ -1,26 +1,70 @@
 @import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/jetbrains-mono";
+@import "../styles/dens-ui.css";
 
+/*
+ * Canvas layer on top of Dens-UI.
+ * The page is a white sheet (Dens-UI --card), the photographs carry the colour,
+ * and the Mars Green / Hermès orange only show up in focus rings and the odd
+ * marker. --radius is 0 in styles/dens-ui.css: nothing on this site is rounded.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --canvas: var(--card);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.dark {
+  --canvas: var(--background);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--canvas);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  /* belt and braces: no component may round a corner */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0;
+  }
+
+  body {
+    @apply bg-canvas;
+  }
+
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* motion for the home carousel */
+@theme {
+  --animate-wipe-forward: wipe-forward 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-wipe-back: wipe-back 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-settle: settle 2600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-caption-in: caption-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-progress-fill: progress-fill 6500ms linear forwards;
+
+  @keyframes wipe-forward {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes wipe-back {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes settle {
+    from { transform: scale(1.045); }
+    to { transform: scale(1); }
+  }
+  @keyframes caption-in {
+    from { opacity: 0; transform: translateY(10px); }
+  }
+  @keyframes progress-fill {
+    from { width: 0; }
+    to { width: 100%; }
+  }
 }

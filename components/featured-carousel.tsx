@@ -31,6 +31,7 @@ export function FeaturedCarousel({ albums }: { albums: Album[] }) {
   const [hover, setHover] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
   const pointer = React.useRef<number | null>(null)
+  const swiped = React.useRef(false)
 
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -76,29 +77,32 @@ export function FeaturedCarousel({ albums }: { albums: Album[] }) {
       {/* the wall */}
       <div
         className="relative min-h-0 flex-1 touch-pan-y select-none"
-        onPointerDown={(e) => (pointer.current = e.clientX)}
+        onPointerDown={(e) => {
+          pointer.current = e.clientX
+          swiped.current = false
+        }}
         onPointerUp={(e) => {
           if (pointer.current === null) return
           const dx = e.clientX - pointer.current
           pointer.current = null
-          if (Math.abs(dx) > 48) (dx < 0 ? forward : back)()
+          if (Math.abs(dx) > 48) {
+            swiped.current = true
+            ;(dx < 0 ? forward : back)()
+          }
         }}
       >
         {albums.map((a, i) => {
           const photo = coverOf(a)
           const state = i === index ? "active" : i === prev ? "previous" : "idle"
           return (
-            <Link
+            <div
               key={a.slug}
-              href={`/works/${a.slug}/`}
               data-state={state}
               data-dir={dir === 1 ? "forward" : "back"}
               aria-hidden={state !== "active"}
-              tabIndex={state === "active" ? 0 : -1}
-              aria-label={`Open album ${a.title}`}
-              draggable={false}
               className={cn(
-                "group/slide absolute inset-0 block bg-canvas outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                // slides only show pictures; the one link below takes every click
+                "group/slide pointer-events-none absolute inset-0 bg-canvas",
                 "data-[state=active]:z-20 data-[state=previous]:z-10 data-[state=idle]:z-0 data-[state=idle]:invisible",
                 // the wipe: a keyframe, so it always starts from the right edge whatever the slide did before
                 "data-[state=active]:data-[dir=forward]:animate-wipe-forward data-[state=active]:data-[dir=back]:animate-wipe-back"
@@ -116,9 +120,23 @@ export function FeaturedCarousel({ albums }: { albums: Album[] }) {
                   "group-data-[state=active]/slide:animate-settle"
                 )}
               />
-            </Link>
+            </div>
           )
         })}
+
+        {/*
+         * One link over the whole wall, always pointing at the current album.
+         * While a wipe runs, the incoming slide is clipped and the outgoing one
+         * still shows, so a link per slide would send a click to the old album.
+         */}
+        <Link
+          href={`/works/${album.slug}/`}
+          aria-label={`Open album ${album.title}`}
+          draggable={false}
+          // a swipe ends with a click on the link; it should change the slide, not open the album
+          onClick={(e) => swiped.current && e.preventDefault()}
+          className="absolute inset-0 z-30 block outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        />
       </div>
 
       {/* caption and controls */}
